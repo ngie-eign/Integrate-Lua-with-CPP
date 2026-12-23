@@ -2,3 +2,10 @@
 *.so
 executable
 .DS_Store
+
+# bsd.prog.mk (FreeBSD) specific gitignores.
+Kyuafile
+.depend*
+*.pieo
+*.debug
+*.full
