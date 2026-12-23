@@ -19,14 +19,18 @@ backwards = {}
 for word in string.gmatch(orig_str, "[%a%+]+") do
     table.insert(backwards, 1, word)
 end
-s = ""
-for i, word in ipairs(backwards) do
-    s = s .. backwards[i]
-    if i == #backwards then
-        s = s .. "."
-    else
-        s = s .. " "
+if false then
+    s = ""
+    for i, word in ipairs(backwards) do
+        s = s .. backwards[i]
+        if i == #backwards then
+            s = s .. "."
+        else
+            s = s .. " "
+        end
     end
+else
+    s = table.concat(backwards, " ") .. "."
 end
 assert(s == exp_str)
 
