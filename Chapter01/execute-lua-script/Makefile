@@ -1,18 +1,17 @@
-LUA_PATH = ../../lua
-CXX = g++
-CXXFLAGS = -Wall -Werror
-CPPFLAGS = -I${LUA_PATH}/src
-LDFLAGS = -L${LUA_PATH}/src
-EXECUTABLE = executable
+PROGS_CXX=		executable
+SRCS.executable=	main.cpp
 
-all: lua project
+NO_OBJ=
 
-lua:
-	@cd ${LUA_PATH} && make
+GTESTS+=		test_main
+SRCS.test_main=		test_main.cpp
 
-project: main.cpp
-	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $(LDFLAGS) \
-		-o $(EXECUTABLE) main.cpp -llua
+CXXFLAGS.test_main+=	${CXXFLAGS.boost_process}
 
-clean:
-	rm -f $(EXECUTABLE)
+LDADD.test_main+=	${LDADD_BOOST_PROCESS}
+LDADD.test_main+=	${LDADD_GTEST}
+LDADD.test_main+=	${LDADD_GTEST_MAIN}
+LDADD.test_main+=	-lpthread
+
+.include "../../Makefile.inc"
+.include <bsd.test.mk>
